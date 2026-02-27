@@ -1,7 +1,8 @@
-import dotenv from "dotenv";
+import * as dotenv from "dotenv";
 dotenv.config();
 
-import express, { Request, Response } from "express";
+import type { Request, Response } from "express";
+const express = require("express")
 import { User } from "./types/IUser";
 import connectDB from "./database/mongoDB";
 import mongoose from "mongoose";
@@ -42,11 +43,11 @@ router.delete("/users/:id", async (req: Request, res: Response) => {
 });
 
 //debug the db-collection-name
-router.get("/debug-db", (req, res) => {
+router.get("/debug-db", (req: Request, res: Response) => {
   res.json({
     databaseName: mongoose.connection.name,
     collectionName: User.collection.name,
   });
 });
 
-app.listen(3000, () => console.log("Server is up from port 3000 ..."));
+app.listen(3000, () => console.log("Server is up from port 3000  now ..."));
